@@ -1,0 +1,142 @@
+/* Shared layout for every published ArtUnion page. */
+:root {
+  --au-max-width: 1920px;
+  --au-page-inset: 4%;
+  --au-section-gap: 64px;
+  --au-content-gap: 32px;
+  --au-media-gap: 8px;
+  --au-heading-top: 144px;
+}
+@media (max-width: 700px) {
+  :root {
+    --au-page-inset: 6%;
+    --au-section-gap: 48px;
+    --au-content-gap: 24px;
+    --au-heading-top: 128px;
+  }
+}
+body :is(#au-site, #au-gallery-review, #au-spaced),
+body :is(#au-site, #au-gallery-review, #au-spaced) .au-header {
+  width: 100%;
+  max-width: var(--au-max-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+body :is(#au-site, #au-gallery-review, #au-spaced) :is(.au-header, .au-footer),
+body #au-site .home-cover .au-header {
+  padding-inline: var(--au-page-inset);
+}
+/* Fixed headers resolve percentage padding against the viewport. */
+@media (min-width: 1920px) {
+  body :is(#au-site, #au-gallery-review, #au-spaced) .au-header,
+  body #au-site .home-cover .au-header {
+    padding-inline: calc(var(--au-max-width) * .04);
+  }
+}
+body #au-gallery-review .au-tools {
+  padding-inline: var(--au-page-inset);
+}
+.au-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  body #au-gallery-review .au-filters button { position: relative; }
+  body #au-gallery-review .au-filters button::before { position: absolute; left: -12px; }
+}
+body :is(#au-site, #au-gallery-review, #au-spaced) .au-footer {
+  padding-block: var(--au-section-gap) var(--au-content-gap);
+}
+body #au-gallery-review .au-gallery {
+  padding: 0 var(--au-page-inset) var(--au-section-gap);
+}
+body #au-site .intro {
+  padding: var(--au-section-gap) var(--au-page-inset);
+  gap: var(--au-content-gap);
+  min-height: 0;
+}
+body #au-spaced :is(.au-about-intro, .au-contact-intro, .au-project-heading) {
+  padding: var(--au-heading-top) var(--au-page-inset) var(--au-section-gap);
+}
+body #au-spaced :is(.au-about-intro, .au-contact-details, .au-contact-letter, .au-letter-form) {
+  gap: var(--au-content-gap);
+}
+body #au-spaced :is(.au-story, .au-complete-story, .au-campaign-brief, .au-campaign-solution,
+.au-contact-letter, .au-next-zone) {
+  padding: var(--au-section-gap) var(--au-page-inset);
+}
+body #au-spaced :is(.au-story, .au-complete-story, .au-campaign-brief, .au-complete-brief) {
+  gap: var(--au-content-gap);
+}
+body #au-spaced :is(.au-materials, .au-complete-materials, .au-campaign-gallery) {
+  padding: 0 var(--au-page-inset) var(--au-section-gap);
+}
+body #au-spaced :is(.au-complete-materials, .au-campaign-gallery) {
+  gap: var(--au-media-gap);
+}
+body #au-spaced .au-campaign-lead {
+  padding-inline: var(--au-page-inset);
+}
+body #au-spaced .au-campaign-solution h2 {
+  top: var(--au-section-gap);
+  left: var(--au-page-inset);
+}
+
+/* About uses the same photo edges in both rows and a readable text inset. */
+body #au-spaced[data-about-layout="attention"] :is(.au-about-context, .au-about-idea, .au-about-perception) {
+  padding: 0 var(--au-page-inset) var(--au-section-gap);
+}
+body #au-spaced[data-about-layout="attention"] :is(.au-about-context, .au-about-perception, .au-about-outro) {
+  align-items: start;
+  gap: var(--au-content-gap) var(--au-media-gap);
+}
+body #au-spaced[data-about-layout="attention"] .au-about-body {
+  padding: 0 0 0 calc(var(--au-content-gap) - var(--au-media-gap));
+}
+body #au-spaced[data-about-layout="attention"] .au-about-context {
+  padding-top: var(--au-section-gap);
+  align-items: center;
+}
+body #au-spaced[data-about-layout="attention"] .au-about-context figure {
+  align-self: center;
+}
+body #au-spaced[data-about-layout="attention"] .au-about-perception {
+  row-gap: var(--au-media-gap);
+  align-items: center;
+}
+@media (min-width: 901px) {
+  body #au-spaced[data-about-layout="attention"] .au-about-perception > figure {
+    align-self: end;
+  }
+  body #au-spaced[data-about-layout="attention"] :is(.au-about-method, .au-about-body) p {
+    max-width: 36em;
+    margin-block: 0;
+    font-size: clamp(16px, 1.8vw, 20px);
+    line-height: 1.55;
+  }
+}
+body #au-spaced[data-about-layout="attention"] .au-about-method {
+  padding: 0 calc(var(--au-content-gap) - var(--au-media-gap)) 0 0;
+}
+body #au-spaced[data-about-layout="attention"] .au-placement-research-grid {
+  gap: var(--au-media-gap);
+}
+body #au-spaced[data-about-layout="attention"] .au-about-outro {
+  padding: var(--au-section-gap) var(--au-page-inset);
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  body #au-spaced[data-about-layout="attention"] .au-about-method {
+    margin-bottom: calc(var(--au-content-gap) - var(--au-media-gap));
+  }
+  body #au-spaced[data-about-layout="attention"] :is(.au-about-body, .au-about-method) {
+    padding: 0;
+  }
+}
