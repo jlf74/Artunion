@@ -1,8 +1,8 @@
 {
   "pages": 42,
   "projects": 38,
-  "assets": 239,
-  "styles": 15,
+  "assets": 237,
+  "styles": 16,
   "scripts": 12,
   "routes": {
     "home": "index.html",
@@ -48,5 +48,5 @@
     "lacalut": "project-lacalut.html",
     "marykay": "project-marykay.html"
   },
-  "generated": "2026-12-11T10:53:50.395Z"
+  "generated": "2026-12-15T10:51:56.617Z"
 }
